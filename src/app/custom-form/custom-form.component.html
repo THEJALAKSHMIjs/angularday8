@@ -1,0 +1,67 @@
+<h2 class="title">Custom Validators</h2>
+
+<div class="form-card">
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>First Name</label>
+      <input [(ngModel)]="user.firstName" name="firstName" placeholder="Enter First Name">
+      <small *ngIf="submitted && !user.firstName">First Name is required</small>
+    </div>
+
+    <div class="form-group">
+      <label>Last Name</label>
+      <input [(ngModel)]="user.lastName" name="lastName" placeholder="Enter Last Name">
+      <small *ngIf="submitted && !user.lastName">Last Name is required</small>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Email</label>
+      <input [(ngModel)]="user.email" name="email" placeholder="Enter Email">
+      <small *ngIf="submitted && user.email && !user.email.includes('@')">
+        Invalid Email
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" [(ngModel)]="user.password" name="password" placeholder="Enter Password">
+      <small *ngIf="submitted && user.password.length < 6">
+        Minimum 6 characters
+      </small>
+    </div>
+  </div>
+
+  <div class="form-group full">
+    <label>Address</label>
+    <textarea [(ngModel)]="user.address" name="address" placeholder="Enter Address"></textarea>
+    <small *ngIf="submitted && !user.address">Address is required</small>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>City</label>
+      <input [(ngModel)]="user.city" name="city" placeholder="City">
+      <small *ngIf="submitted && !user.city">City is required</small>
+    </div>
+
+    <div class="form-group">
+      <label>State</label>
+      <input [(ngModel)]="user.state" name="state" placeholder="State">
+      <small *ngIf="submitted && !user.state">State is required</small>
+    </div>
+  </div>
+
+  <div class="form-group full">
+    <label>Contact Number</label>
+    <input [(ngModel)]="user.contact" name="contact" placeholder="Enter Contact Number">
+    <small *ngIf="submitted && user.contact.length !== 10">
+      Invalid contact number
+    </small>
+  </div>
+
+  <button (click)="submit()">Submit</button>
+
+</div>
